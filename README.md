@@ -1,93 +1,111 @@
-# hbs_design_pattern
+Hotel Booking System: A Pattern-Driven Architecture
+
+Members:
+1.Tshering Yangden (12230066)
+2.Tendey Zangmo (12230053)
+3.Tirtha Kumari Tiwari (12230061)
+4.Wangchen Thinley (12230093)
+
+1. Project Overview and MotivationThis project presents a web-based Hotel Booking System (HBS) developed to provide a seamless, high-performance reservation experience for Guests and efficient management tools for Staff.
+
+The core motivation was to address and overcome three critical architectural challenges commonly found in legacy booking systems through the strategic application of Object-Oriented Design Patterns:
+- Complexity of State Management: Managed with the State Pattern.
+- Tight Coupling of Components: Resolved using the Mediator Pattern.
+- Inflexible Service Bundling: Solved by the Decorator Pattern.
+
+2. Technology Stack
+- Backend: Java with Spring Boot 
+- Frontend: React (connected via REST API)
+- Database: MongoDB (for flexible and scalable data storage) 
+- Architecture: Three-Tier Architecture (Presentation, Business Logic, Data) with a Service-Oriented Style.
+
+3. Core Functional Objectives
+The system fulfills the following objectives:
+- Real-Time Room Availability: Prevents overbooking and ensures accurate inventory display.
+- Comprehensive Booking Lifecycle: Supports seamless state transitions (Pending -> Confirmed -> Checked-in -> Completed/Canceled).
+- Instant Notifications: Automated alerts to guests upon status changes.
+- Dynamic Service Addition: Flexible add/remove of services (breakfast, spa, etc.) with instant pricing updates.
+- Optimized Performance: Utilizes lazy-loading for faster initial response times.
+
+4. Design Patterns Implemented (Architectural Deep Dive)
+The system leverages five key patterns to ensure modularity, low coupling, and maintainability.
+
+4.1. State Pattern 
+- Goal: Simplify and manage complex booking state transitions.
+- Implementation: The Booking object's behavior is delegated to separate State classes (eg., PendingState, ConfirmedState, CheckedInState, CanceledState).
+- Benefit: Eliminates cumbersome if/else or switch conditional logic, providing a clean, auditable, and easily extendable workflow.
+- ClassDiagram: ./assets/StateClassDiagram.png
+![Class Diagram for State Pattern](assets/StateClassDiagram.png)
+
+4.2. Mediator Pattern
+- Goal: Reduce direct coupling by introducing a central communication hub.
+- Implementation: A BookingMediator class coordinates interactions between key components like the Guest, RoomInventory, and PaymentProcessor.
+- Benefit: Centralizes complex booking logic, making each subsystem easier to modify in isolation and improving maintainability.
+- ClassDiagram: ./assets/MediatorClassDiagram.png 
+![Class Diagram for Mediator Pattern](assets/MediatorClassDiagram.png)
+
+4.3.  Factory Method 
+- Goal: Define a standard, centralized interface for creating objects while letting subclasses or a specific factory class decide which class to instantiate.
+- Implementation: A RoomServiceFactory is responsible for creating instances of room services. Specifically, it instantiates ProxyRoomService objects (which implement a common IRoomService interface).
+- Benefit: The Controller (client) doesn't need to know the complex logic required to set up a service or a proxy; it just asks the Factory for an instance, new types of services can be added easily without modifying the client code and works seamlessly to inject the Proxy pattern during object creation, ensuring that the lazy-loading mechanism is correctly initialized every time a service is requested.
+- ClassDiagram: ./assets/FactoryMethodClassDiagram.png
+![Class Diagram for Factory Method Pattern](assets/FactoryMethodClassDiagram.png)
+
+4.4. Observer Pattern
+- Goal: Automatically notify guests/systems when a booking event occurs.
+- Implementation: The Booking context acts as the Subject, and the GuestNotificationService acts as the Observer. A state change in the Booking subject automatically triggers a notification to the observer.
+- Benefit: Decouples the notification mechanism from the booking logic and supports easy extension to other notification systems.
+- ClassDiagram: ./assets/ObserverClassDiagram.png 
+![Class Diagram for Observer Pattern](assets/ObserverClassDiagram.png)
+
+4.5. Proxy Pattern (Virtual Proxy) 
+- Goal: Improve performance and responsiveness by delaying the loading of heavy resources.
+- Implementation: A Virtual Proxy represents each room's high-resolution image/data. When the user loads the room list, only lightweight details are shown. The heavy image is fetched only when the user clicks "View Details".
+- Benefit: Faster initial page loading, reduced server load, and enhanced user experience via lazy loading.
+- ClassDiagram: ./assets/ProxyClassDiagram.png
+![Class Diagram for Proxy Pattern](assets/ProxyClassDiagram.png)
+
+5. Installation and Setup
+
+Follow these steps to get the system running locally:
+
+5.1. Prerequisites
+- Java Development Kit (JDK)
+- Node.js and npm
+- Git
 
 
+5.2. Backend Setup (Spring Boot)
 
-## Getting started
+Clone the repository:
+git clone https://gitlab.com/Yangdey/hbs_design_pattern.git
+cd backend
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Build and run the application:
+./mvnw spring-boot:run
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+5.3. Frontend Setup (React)
 
-## Add your files
+Navigate to the frontend directory:
+cd frontend
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Install dependencies:
+npm install
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/Yangdey/hbs_design_pattern.git
-git branch -M main
-git push -uf origin main
-```
+Start the React development server:
+npm start
 
-## Integrate with your tools
+The application should open in your browser (usually at http://localhost:3000).
 
-* [Set up project integrations](https://gitlab.com/Yangdey/hbs_design_pattern/-/settings/integrations)
+6. Workflow Diagrams
 
-## Collaborate with your team
+Guest Booking Workflow
+This flowchart illustrates the primary user journey, showcasing the interplay of the five design patterns:
+- ./assets/GuestWorkFlow.png
+![Guest Booking Workflow Diagram](assets/GuestWorkFlow.png)
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Staff Booking Management Workflow
 
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This diagram shows the staff-driven state transitions for a confirmed booking:
+- ./assets/StaffWorkFlow.png
+![Staff Booking Management Workflow Diagram](assets/StaffWorkFlow.png)
