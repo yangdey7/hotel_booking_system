@@ -1,0 +1,166 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+const ServiceForm = () => {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    // Corresponds to HotelService.java fields
+    name: '', // Renamed from serviceName
+    price: '', // Renamed from servicePrice
+    description: '', // Renamed from serviceDescription
+    validUntil: '', // Added based on HotelService.java
+  });
+
+  const [submissionLoading, setSubmissionLoading] = useState(false);
+  const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8000/api";
+
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prevData => ({
+      ...prevData,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmissionLoading(true);
+
+    try {
+        // Construct the payload to match the HotelService model
+        const payload = {
+            name: formData.name,
+            description: formData.description,
+            // Convert price to number
+            price: parseFloat(formData.price), 
+            // validUntil should be in YYYY-MM-DD format (LocalDate in Java)
+            validUntil: formData.validUntil, 
+            // isAvailable defaults to true in the backend constructor
+        };
+
+        // POST request to create the service
+        const response = await fetch(`${API_BASE_URL}/staff/services`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                // NOTE: 'Authorization' header required here for real security
+            },
+            body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) {
+            // Attempt to read error message from backend
+            const errorData = await response.json();
+            throw new Error(errorData.message || 'Failed to list service.');
+        }
+
+        const createdService = await response.json();
+        console.log('Service Created:', createdService);
+        
+        alert(`Service "${createdService.name}" listed successfully!`);
+        
+        // Navigate back to the service list page
+        navigate('/staff/service'); 
+        
+    } catch (error) {
+        console.error('Submission Error:', error);
+        alert('Failed to list service: ' + error.message);
+    } finally {
+        setSubmissionLoading(false);
+    }
+  };
+
+  return (
+    <div className="container-fluid pt-4">
+      
+      {/* Header Section */}
+      <h4 className="mb-2">List a new service</h4>
+      <p className="text-muted mb-4">The following are required fields to add to list a service to the visitors.</p>
+
+      {/* Form Card */}
+      <div className="mb-4">
+        <div className="card-body">
+          <form onSubmit={handleSubmit}>
+            <div className="row g-4"> 
+              
+              {/* Service Name (matches 'name' field in state) */}
+              <div className="col-md-6">
+                <label htmlFor="name" className="form-label">Service Name</label>
+                <input 
+                  type="text" 
+                  className="form-control rounded-0" 
+                  id="name" 
+                  name="name"
+                  placeholder="Enter service name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  required
+                />
+              </div>
+
+              {/* Service Price (matches 'price' field in state) */}
+              <div className="col-md-6">
+                <label htmlFor="price" className="form-label">Service Price</label>
+                <input 
+                  type="number" 
+                  className="form-control rounded-0" 
+                  id="price" 
+                  name="price"
+                  placeholder="Enter service price"
+                  value={formData.price}
+                  onChange={handleInputChange}
+                  required
+                />
+              </div>
+
+              {/* Valid Until (matches 'validUntil' field in state, uses date input) */}
+              <div className="col-md-6">
+                <label htmlFor="validUntil" className="form-label">Valid Until</label>
+                <input 
+                  type="date" 
+                  className="form-control rounded-0" 
+                  id="validUntil" 
+                  name="validUntil"
+                  value={formData.validUntil}
+                  onChange={handleInputChange}
+                  required
+                />
+                <small className="text-muted">Required for time-sensitive services.</small>
+              </div>
+
+              {/* Service Description (matches 'description' field in state, Full width) */}
+              <div className="col-12">
+                <label htmlFor="description" className="form-label">Service Description</label>
+                <textarea
+                  className="form-control rounded-0" 
+                  id="description" 
+                  name="description"
+                  rows="4"
+                  placeholder="Enter service description"
+                  value={formData.description}
+                  onChange={handleInputChange}
+                  required
+                ></textarea>
+              </div>
+
+            </div>
+
+            {/* List service button */}
+            <div className="mt-4">
+              <button 
+                type="submit" 
+                className="btn btn-primary rounded-0 px-4 py-2"
+                disabled={submissionLoading}
+              >
+                {submissionLoading ? 'Listing...' : 'List service'}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ServiceForm;
