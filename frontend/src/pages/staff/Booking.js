@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
 // --- CSS AS JAVASCRIPT STRING (ENSURING STRIPING WORKS ACROSS ALL TABLES) ---
@@ -39,6 +39,8 @@ const INJECTED_STRIPED_CSS = `
 }
 `;
 
+const API_BASE_URL =
+  process.env.REACT_APP_API_URL || "http://localhost:8000/api";
 
 
 // Utility function to format date
@@ -58,7 +60,8 @@ const STATUS_MAP = {
   PENDING: "Pending",
   CONFIRMED: "Confirmed",
   CHECKED_IN: "Checked In",
-  CHECKED_OUT: "Completed", // CHECKED_OUT is the frontend display for backend's COMPLETED
+  CHECKED_OUT: "Completed",
+  COMPLETED: "Completed",
   CANCELED: "Canceled",
 };
 
@@ -75,8 +78,9 @@ const getAvailableTransitions = (currentStatus) => {
     case "CONFIRMED":
       return ["CHECKED_IN", "CANCELED"];
     case "CHECKED_IN":
-      return ["CHECKED_OUT", "CANCELED"]; // CHECKED_OUT maps to COMPLETED endpoint
+      return ["CHECKED_OUT", "CANCELED"];
     case "CHECKED_OUT":
+    case "COMPLETED":
     case "CANCELED":
     default:
       return []; // No transitions allowed from final states
@@ -93,6 +97,7 @@ const getStatusBadgeClass = (status) => {
     case "CHECKED_IN":
       return "btn-outline-primary"; 
     case "CHECKED_OUT":
+    case "COMPLETED":
       return "btn-outline-primary"; 
     case "CANCELED":
       return "btn-outline-primary"; 
@@ -106,8 +111,6 @@ const Booking = () => {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isUpdating, setIsUpdating] = useState(false);
-  const API_BASE_URL =
-    process.env.REACT_APP_API_URL || "http://localhost:8000/api";
 
   // --- Inject CSS for table styling ---
   useEffect(() => {
@@ -124,7 +127,7 @@ const Booking = () => {
   }, []);
 
   // --- API Call to Fetch All Bookings ---
-  const fetchBookings = async () => {
+  const fetchBookings = useCallback(async () => {
     setLoading(true);
     try {
       // FIX: Using the existing backend endpoint /api/bookings
@@ -146,11 +149,11 @@ const Booking = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchBookings();
-  }, []);
+  }, [fetchBookings]);
 
   // --- API Calls for Updates ---
 
@@ -236,7 +239,7 @@ const Booking = () => {
         successfulMessage = "Guest checked in";
         break;
       case "CHECKED_OUT":
-        endpoint = `${API_BASE_URL}/bookings/${bookingID}/checkout`; // Maps to COMPLETED in backend service
+        endpoint = `${API_BASE_URL}/bookings/${bookingID}/checkout`;
         successfulMessage = "Guest checked out/Booking completed";
         break;
       case "CANCELED":
@@ -268,13 +271,15 @@ const Booking = () => {
         );
       }
 
+      const responseData = await response.json().catch(() => null);
+
       // OPTIMISTIC UPDATE: Update the local state
       setBookings((prevBookings) =>
         prevBookings.map((booking) => {
           if (booking.bookingId === bookingID) {
-            // NOTE: The status is COMPLETED in the backend but CHECKED_OUT in the frontend mapping
             const statusToSet =
-              newStatus === "CHECKED_OUT" ? "CHECKED_OUT" : newStatus;
+              responseData?.currentState ||
+              (newStatus === "CHECKED_OUT" ? "COMPLETED" : newStatus);
             return { ...booking, status: statusToSet };
           }
           return booking;
@@ -420,13 +425,12 @@ const Booking = () => {
                           >
                             {availableTransitions.map((statusKey) => (
                               <li key={statusKey}>
-                                <a
+                                <button
+                                  type="button"
                                   className={`dropdown-item ${
                                     booking.status === statusKey ? "active" : ""
                                   }`}
-                                  href="#"
                                   onClick={(e) => {
-                                    e.preventDefault();
                                     handleStatusChange(
                                       booking.bookingId,
                                       statusKey
@@ -434,7 +438,7 @@ const Booking = () => {
                                   }}
                                 >
                                   {STATUS_MAP[statusKey]}
-                                </a>
+                                </button>
                               </li>
                             ))}
                           </ul>

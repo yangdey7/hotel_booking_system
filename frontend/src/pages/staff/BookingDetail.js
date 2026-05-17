@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
 // --- Constants and Utility Functions ---
@@ -28,6 +28,9 @@ const STATUS_MAP = {
     name: "Checked In",
   },
   CHECKED_OUT: {
+    name: "Completed",
+  },
+  COMPLETED: {
     name: "Completed",
   },
   CANCELED: { name: "Canceled" },
@@ -80,6 +83,7 @@ const getAvailableTransitions = (currentStatus) => {
     case "CHECKED_IN":
       return ["CHECKED_OUT", "CANCELED"];
     case "CHECKED_OUT":
+    case "COMPLETED":
     case "CANCELED":
     default:
       return [];
@@ -105,7 +109,7 @@ const BookingDetail = () => {
   const [error, setError] = useState(null);
   const [isUpdating, setIsUpdating] = useState(false);
 
-  const fetchBookingDetails = async () => {
+  const fetchBookingDetails = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -132,11 +136,11 @@ const BookingDetail = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [bookingId]);
 
   useEffect(() => {
     fetchBookingDetails();
-  }, [bookingId]);
+  }, [fetchBookingDetails]);
 
   const handleStatusChange = async (newStatus) => {
     if (isUpdating || !booking) return;
@@ -176,7 +180,13 @@ const BookingDetail = () => {
       const response = await fetch(endpoint, { method: "PUT" });
       if (!response.ok) throw new Error("Failed to update status");
 
-      setBooking((prev) => ({ ...prev, status: newStatus }));
+      const responseData = await response.json().catch(() => null);
+      setBooking((prev) => ({
+        ...prev,
+        status:
+          responseData?.currentState ||
+          (newStatus === "CHECKED_OUT" ? "COMPLETED" : newStatus),
+      }));
       alert(msg);
     } finally {
       setIsUpdating(false);
@@ -284,7 +294,7 @@ const BookingDetail = () => {
                     const name =
                       key === "CHECKED_OUT"
                         ? "Complete Booking"
-                        : STATUS_MAP[key].name;
+                        : STATUS_MAP[key]?.name || key;
 
                     return (
                       <button
