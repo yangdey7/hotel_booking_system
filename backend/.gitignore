@@ -2,6 +2,8 @@ HELP.md
 target/
 uploads/
 .mvn-local/
+application-local.properties
+backend-run*.log
 .env
 .env.*
 src/main/resources/application-local.properties

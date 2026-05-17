@@ -4,19 +4,15 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import AuthModal from "./AuthModal";
 import { authService } from "../services/AuthService";
+import { FaHotel } from "react-icons/fa";
 
 const Navbar = () => {
   const location = useLocation();
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [user, setUser] = useState(authService.getCurrentUser());
+  const [, setUser] = useState(authService.getCurrentUser());
 
   const handleAuthSuccess = (userData) => {
     setUser(userData);
-  };
-
-  const handleLogout = () => {
-    authService.logout();
-    setUser({ email: null, name: null, role: null, token: null });
   };
 
   return (
@@ -24,11 +20,23 @@ const Navbar = () => {
       <nav className="navbar navbar-expand-lg navbar-light bg-light py-3 shadow-sm">
         <div className="container">
           <Link
-            className="navbar-brand fw-bold"
+            className="navbar-brand fw-bold d-flex align-items-center gap-2"
             to="/"
-            style={{ color: "#1D3557", fontSize: "1.5rem" }}
+            style={{ color: "#1D3557", fontSize: "1.2rem" }}
           >
-            HBS
+            <span
+              className="d-inline-flex align-items-center justify-content-center"
+              style={{
+                width: "34px",
+                height: "34px",
+                backgroundColor: "#1D3557",
+                color: "#fff",
+              }}
+              aria-hidden="true"
+            >
+              <FaHotel size={18} />
+            </span>
+            <span>Hotel Booking System</span>
           </Link>
           <button
             className="navbar-toggler"

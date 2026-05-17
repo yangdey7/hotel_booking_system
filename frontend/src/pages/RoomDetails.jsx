@@ -189,33 +189,6 @@ const RoomDetails = () => {
 
       <section className="py-5" style={{ backgroundColor: "#F1FAEE" }}>
         <div className="container">
-          {/* Breadcrumb */}
-          <nav aria-label="breadcrumb" className="mb-4">
-            <ol className="breadcrumb">
-              <li className="breadcrumb-item">
-                <button
-                  className="btn btn-link text-decoration-none p-0"
-                  style={{ color: "#457B9D" }}
-                  onClick={() => navigate("/")}
-                >
-                  Home
-                </button>
-              </li>
-              <li className="breadcrumb-item">
-                <button
-                  className="btn btn-link text-decoration-none p-0"
-                  style={{ color: "#457B9D" }}
-                  onClick={() => navigate("/rooms")}
-                >
-                  Hotel Details
-                </button>
-              </li>
-              <li className="breadcrumb-item active" aria-current="page">
-                {room.type}
-              </li>
-            </ol>
-          </nav>
-
           {/* Title */}
           <div className="text-center mb-4">
             <h1 className="fw-bold mb-2" style={{ color: "#1D3557" }}>
