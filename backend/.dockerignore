@@ -1,0 +1,8 @@
+target/
+uploads/
+.mvn-local/
+.env
+.env.*
+application-local.properties
+backend-run*.log
+backend-codex-run*.log

@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: hbs-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: hbs
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION
+        value: 86400000
+      - key: APP_CORS_ALLOWED_ORIGIN_PATTERNS
+        value: http://localhost:3000,https://*.onrender.com
+      - key: CONNECTION_TEST_ENABLED
+        value: false
+      - key: SEED_ROOMS_ENABLED
+        value: false
+      - key: SEED_SERVICES_ENABLED
+        value: false
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: SENDGRID_FROM_EMAIL
+        value: no-reply@yourhotel.com
+
+  - type: web
+    name: hbs-frontend
+    runtime: static
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: ./frontend/build
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: CI
+        value: false
+      - key: REACT_APP_BACKEND_URL
+        fromService:
+          type: web
+          name: hbs-backend
+          envVarKey: RENDER_EXTERNAL_URL
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

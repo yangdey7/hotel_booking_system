@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getApiBaseUrl } from '../../config/api';
 
 const ServiceForm = () => {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ const ServiceForm = () => {
   });
 
   const [submissionLoading, setSubmissionLoading] = useState(false);
-  const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8000/api";
+  const API_BASE_URL = getApiBaseUrl();
 
 
   const handleInputChange = (e) => {

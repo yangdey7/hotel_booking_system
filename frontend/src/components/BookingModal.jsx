@@ -2,6 +2,7 @@
 
 import { BsCheckCircleFill } from "react-icons/bs";
 import React, { useState, useEffect } from "react";
+import { getApiBaseUrl } from "../config/api";
 
 const BookingModal = ({
   room,
@@ -20,7 +21,7 @@ const BookingModal = ({
 
   useEffect(() => {
     // The services endpoint is correctly located in the staff controller
-    const SERVICES_API_URL = "http://localhost:8000/api/staff/services"; 
+    const SERVICES_API_URL = `${getApiBaseUrl()}/staff/services`;
 
     const fetchServices = async () => {
       try {

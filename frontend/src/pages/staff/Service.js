@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getApiBaseUrl } from '../../config/api';
 
 // --- CSS AS JAVASCRIPT STRING (ENSURING STRIPING WORKS ACROSS ALL TABLES) ---
 const INJECTED_SERVICE_CSS = `
@@ -28,7 +29,7 @@ const INJECTED_SERVICE_CSS = `
   }
 `;
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8000/api";
+const API_BASE_URL = getApiBaseUrl();
 
 const Service = () => {
   const [services, setServices] = useState([]);

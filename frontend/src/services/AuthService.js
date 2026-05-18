@@ -1,8 +1,10 @@
 // AuthService - Handles authentication API calls
 
+import { getApiBaseUrl } from "../config/api";
+
 export class AuthService {
   constructor() {
-    this.baseURL = process.env.REACT_APP_API_URL || "http://localhost:8000/api";
+    this.baseURL = getApiBaseUrl();
   }
 
   async login(email, password) {

@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { getApiBaseUrl } from "../../config/api";
 
 // --- Constants and Utility Functions ---
-const API_BASE_URL =
-  process.env.REACT_APP_API_URL || "http://localhost:8000/api";
+const API_BASE_URL = getApiBaseUrl();
 
 const formatDate = (dateString) => {
   if (!dateString) return "N/A";

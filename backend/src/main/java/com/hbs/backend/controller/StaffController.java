@@ -16,7 +16,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/staff")
-@CrossOrigin(origins = {"http://localhost:3000"})
 // In a real system, security checks (e.g., @PreAuthorize("hasRole('STAFF')")) would be here
 public class StaffController {
 

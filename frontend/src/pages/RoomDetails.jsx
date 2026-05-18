@@ -6,11 +6,10 @@ import Navbar from "../components/NavBar";
 import Footer from "../components/Footer";
 import { RoomServiceFactory } from "../services/RoomServiceFactory";
 import BookingModal from "../components/BookingModal";
+import { getApiBaseUrl, getApiHost } from "../config/api";
 
 // --- START: Image URL Helper Logic ---
-// 1. Determine the base API host. Assumes API URL is like http://localhost:8000/api
-const baseURL = process.env.REACT_APP_API_URL || "http://localhost:8000/api";
-const apiHost = baseURL.replace("/api", ""); // Extracts the host: e.g., http://localhost:8000
+const apiHost = getApiHost();
 
 // 2. Helper function to ensure images load from the backend host
 const getAbsoluteImageUrl = (path) => {
@@ -85,8 +84,7 @@ const RoomDetails = () => {
     setBookingLoading(true);
 
     try {
-      const baseURL =
-        process.env.REACT_APP_API_URL || "http://localhost:8000/api";
+      const baseURL = getApiBaseUrl();
       const response = await fetch(`${baseURL}/bookings`, {
         method: "POST",
         headers: {

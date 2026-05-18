@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { getApiBaseUrl } from "../config/api";
 
 const StaffLogin = () => {
   const navigate = useNavigate();
@@ -23,8 +24,7 @@ const StaffLogin = () => {
     setError(null);
 
     try {
-      const baseURL =
-        process.env.REACT_APP_API_URL || "http://localhost:8000/api";
+      const baseURL = getApiBaseUrl();
       const response = await fetch(`${baseURL}/staff/login`, {
         method: "POST",
         headers: {

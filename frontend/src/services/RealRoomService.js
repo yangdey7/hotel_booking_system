@@ -1,8 +1,8 @@
+import { getApiBaseUrl } from "../config/api";
+
 export class RealRoomService {
   constructor() {
-    // Assuming the API base URL is handled here. Use the environment variable or default.
-    this.baseURL = process.env.REACT_APP_API_URL || "http://localhost:8000/api";
-    // NOTE: Based on typical Spring Boot setups, port 8080 is often used.
+    this.baseURL = getApiBaseUrl();
   }
 
   // --- PAGINATED FETCH ---

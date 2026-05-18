@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { getApiBaseUrl } from "../../config/api";
 
 // --- CSS AS JAVASCRIPT STRING (ENSURING STRIPING WORKS ACROSS ALL TABLES) ---
 const INJECTED_STRIPED_CSS = `
@@ -39,8 +40,7 @@ const INJECTED_STRIPED_CSS = `
 }
 `;
 
-const API_BASE_URL =
-  process.env.REACT_APP_API_URL || "http://localhost:8000/api";
+const API_BASE_URL = getApiBaseUrl();
 
 
 // Utility function to format date

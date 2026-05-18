@@ -108,11 +108,10 @@
 import { useNavigate } from "react-router-dom";
 import { BiCheckCircle } from "react-icons/bi";
 import { BsPeopleFill } from "react-icons/bs";
+import { getApiHost } from "../config/api";
 
 // --- START: Image URL Helper Logic ---
-// 1. Determine the base API host. Assumes API URL is like http://localhost:8000/api
-const baseURL = process.env.REACT_APP_API_URL || "http://localhost:8000/api";
-const apiHost = baseURL.replace("/api", ""); // Extracts the host: e.g., http://localhost:8000
+const apiHost = getApiHost();
 
 // 2. Helper function to ensure images load from the backend host
 const getAbsoluteImageUrl = (path) => {
