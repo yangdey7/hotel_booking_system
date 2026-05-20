@@ -34,29 +34,29 @@ The system leverages eight key patterns to ensure modularity, low coupling, and 
 - Goal: Simplify and manage complex booking state transitions.
 - Implementation: The Booking object's behavior is delegated to separate State classes (eg., PendingState, ConfirmedState, CheckedInState, CanceledState).
 - Benefit: Eliminates cumbersome if/else or switch conditional logic, providing a clean, auditable, and easily extendable workflow.
-- ClassDiagram: ./assets/StateClassDiagram.png
-![Class Diagram for State Pattern](assets/StateClassDiagram.png)
+- ClassDiagram: ./assets/StateClassDiagram.svg
+![Class Diagram for State Pattern](assets/StateClassDiagram.svg)
 
 4.2. Mediator Pattern
 - Goal: Reduce direct coupling by introducing a central communication hub.
 - Implementation: A BookingMediator class coordinates interactions between key components like the Guest, RoomInventory, and PaymentProcessor.
 - Benefit: Centralizes complex booking logic, making each subsystem easier to modify in isolation and improving maintainability.
-- ClassDiagram: ./assets/MediatorClassDiagram.png 
-![Class Diagram for Mediator Pattern](assets/MediatorClassDiagram.png)
+- ClassDiagram: ./assets/MediatorClassDiagram.svg
+![Class Diagram for Mediator Pattern](assets/MediatorClassDiagram.svg)
 
 4.3.  Factory Method 
 - Goal: Define a standard, centralized interface for creating objects while letting subclasses or a specific factory class decide which class to instantiate.
 - Implementation: A RoomServiceFactory is responsible for creating instances of room services. Specifically, it instantiates ProxyRoomService objects (which implement a common IRoomService interface).
 - Benefit: The Controller (client) doesn't need to know the complex logic required to set up a service or a proxy; it just asks the Factory for an instance, new types of services can be added easily without modifying the client code and works seamlessly to inject the Proxy pattern during object creation, ensuring that the lazy-loading mechanism is correctly initialized every time a service is requested.
-- ClassDiagram: ./assets/FactoryMethodClassDiagram.png
-![Class Diagram for Factory Method Pattern](assets/FactoryMethodClassDiagram.png)
+- ClassDiagram: ./assets/FactoryMethodClassDiagram.svg
+![Class Diagram for Factory Method Pattern](assets/FactoryMethodClassDiagram.svg)
 
 4.4. Observer Pattern
 - Goal: Automatically notify guests/systems when a booking event occurs.
 - Implementation: The Booking context acts as the Subject, and the GuestNotificationService acts as the Observer. A state change in the Booking subject automatically triggers a notification to the observer.
 - Benefit: Decouples the notification mechanism from the booking logic and supports easy extension to other notification systems.
-- ClassDiagram: ./assets/ObserverClassDiagram.png 
-![Class Diagram for Observer Pattern](assets/ObserverClassDiagram.png)
+- ClassDiagram: ./assets/ObserverClassDiagram.svg
+![Class Diagram for Observer Pattern](assets/ObserverClassDiagram.svg)
 
 4.5. Proxy Pattern (Virtual Proxy) 
 - Goal: Improve performance and responsiveness by delaying the loading of heavy resources.

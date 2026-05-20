@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <marker id="inheritanceArrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M 12 7 L 2 2 L 2 12 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+    </marker>
+    <marker id="associationArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 10 6 L 2 2 L 2 10 Z" fill="#1f2937"/>
+    </marker>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 400 15px Arial, sans-serif; fill: #4b5563; }
+      .box { fill: #ffffff; stroke: #1f2937; stroke-width: 2; rx: 8; }
+      .head { fill: #dbeafe; stroke: #1f2937; stroke-width: 2; }
+      .subject { fill: #dcfce7; stroke: #1f2937; stroke-width: 2; }
+      .service { fill: #fef3c7; stroke: #1f2937; stroke-width: 2; }
+      .name { font: 700 16px Arial, sans-serif; fill: #111827; }
+      .stereo { font: 400 13px Arial, sans-serif; fill: #374151; }
+      .member { font: 400 13px Consolas, monospace; fill: #111827; }
+      .line { stroke: #1f2937; stroke-width: 1.5; }
+      .rel { stroke: #1f2937; stroke-width: 2; fill: none; }
+      .label { font: 400 13px Arial, sans-serif; fill: #374151; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="600" y="42" text-anchor="middle" class="title">Observer Pattern Class Diagram</text>
+  <text x="600" y="66" text-anchor="middle" class="subtitle">BookingContext notifies registered observers when booking status or payment events occur.</text>
+
+  <rect x="120" y="115" width="310" height="145" class="box"/>
+  <rect x="120" y="115" width="310" height="56" class="head"/>
+  <text x="275" y="138" text-anchor="middle" class="stereo">&lt;&lt;interface&gt;&gt;</text>
+  <text x="275" y="160" text-anchor="middle" class="name">Subject</text>
+  <line x1="120" y1="171" x2="430" y2="171" class="line"/>
+  <text x="140" y="204" class="member">+ attach(observer): void</text>
+  <text x="140" y="228" class="member">+ detach(observer): void</text>
+  <text x="140" y="252" class="member">+ notifyObservers(event): void</text>
+
+  <rect x="120" y="410" width="310" height="160" class="box"/>
+  <rect x="120" y="410" width="310" height="48" class="subject"/>
+  <text x="275" y="440" text-anchor="middle" class="name">BookingContext</text>
+  <line x1="120" y1="458" x2="430" y2="458" class="line"/>
+  <text x="140" y="490" class="member">- observers: List&lt;Observer&gt;</text>
+  <text x="140" y="514" class="member">- booking: Booking</text>
+  <line x1="120" y1="532" x2="430" y2="532" class="line"/>
+  <text x="140" y="558" class="member">+ setState(), markAsPaid()</text>
+
+  <rect x="740" y="115" width="310" height="120" class="box"/>
+  <rect x="740" y="115" width="310" height="56" class="head"/>
+  <text x="895" y="138" text-anchor="middle" class="stereo">&lt;&lt;interface&gt;&gt;</text>
+  <text x="895" y="160" text-anchor="middle" class="name">Observer</text>
+  <line x1="740" y1="171" x2="1050" y2="171" class="line"/>
+  <text x="760" y="204" class="member">+ update(booking, eventType): void</text>
+
+  <rect x="740" y="410" width="310" height="145" class="box"/>
+  <rect x="740" y="410" width="310" height="48" class="subject"/>
+  <text x="895" y="440" text-anchor="middle" class="name">GuestNotificationService</text>
+  <line x1="740" y1="458" x2="1050" y2="458" class="line"/>
+  <text x="760" y="490" class="member">- emailService</text>
+  <line x1="740" y1="508" x2="1050" y2="508" class="line"/>
+  <text x="760" y="536" class="member">+ update(booking, eventType)</text>
+
+  <rect x="740" y="610" width="310" height="90" class="box"/>
+  <rect x="740" y="610" width="310" height="42" class="service"/>
+  <text x="895" y="637" text-anchor="middle" class="name">EmailNotificationService</text>
+  <line x1="740" y1="652" x2="1050" y2="652" class="line"/>
+  <text x="760" y="680" class="member">+ sendStatusChangeNotification()</text>
+
+  <path d="M 275 410 L 275 260" class="rel" marker-end="url(#inheritanceArrow)"/>
+  <path d="M 895 410 L 895 235" class="rel" marker-end="url(#inheritanceArrow)"/>
+
+  <path d="M 430 490 L 740 490" class="rel" marker-end="url(#associationArrow)"/>
+  <text x="555" y="475" class="label">notifies observers</text>
+
+  <path d="M 895 555 L 895 610" class="rel" marker-end="url(#associationArrow)"/>
+  <text x="913" y="586" class="label">sends email through</text>
+
+  <text x="600" y="315" text-anchor="middle" class="label">Events: STATUS_CHANGE and PAYMENT_PAID</text>
+  <text x="600" y="720" text-anchor="middle" class="label">Result: booking state/payment changes are decoupled from notification delivery.</text>
+</svg>

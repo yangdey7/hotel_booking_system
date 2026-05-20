@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="740" viewBox="0 0 1180 740">
+  <defs>
+    <marker id="inheritanceArrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M 12 7 L 2 2 L 2 12 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+    </marker>
+    <marker id="associationArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 10 6 L 2 2 L 2 10 Z" fill="#1f2937"/>
+    </marker>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 400 15px Arial, sans-serif; fill: #4b5563; }
+      .box { fill: #ffffff; stroke: #1f2937; stroke-width: 2; rx: 8; }
+      .head { fill: #dbeafe; stroke: #1f2937; stroke-width: 2; }
+      .factory { fill: #dcfce7; stroke: #1f2937; stroke-width: 2; }
+      .repo { fill: #fef3c7; stroke: #1f2937; stroke-width: 2; }
+      .name { font: 700 16px Arial, sans-serif; fill: #111827; }
+      .stereo { font: 400 13px Arial, sans-serif; fill: #374151; }
+      .member { font: 400 13px Consolas, monospace; fill: #111827; }
+      .line { stroke: #1f2937; stroke-width: 1.5; }
+      .rel { stroke: #1f2937; stroke-width: 2; fill: none; }
+      .label { font: 400 13px Arial, sans-serif; fill: #374151; }
+    </style>
+  </defs>
+
+  <rect width="1180" height="740" fill="#f8fafc"/>
+  <text x="590" y="42" text-anchor="middle" class="title">Factory Method Pattern Class Diagram</text>
+  <text x="590" y="66" text-anchor="middle" class="subtitle">RoomServiceFactory centralizes creation of the room service implementation used by RoomController.</text>
+
+  <rect x="70" y="145" width="280" height="135" class="box"/>
+  <rect x="70" y="145" width="280" height="48" class="factory"/>
+  <text x="210" y="175" text-anchor="middle" class="name">RoomController</text>
+  <line x1="70" y1="193" x2="350" y2="193" class="line"/>
+  <text x="90" y="226" class="member">- roomService: IRoomService</text>
+  <line x1="70" y1="244" x2="350" y2="244" class="line"/>
+  <text x="90" y="268" class="member">+ getAllRooms()</text>
+
+  <rect x="450" y="120" width="300" height="170" class="box"/>
+  <rect x="450" y="120" width="300" height="48" class="factory"/>
+  <text x="600" y="150" text-anchor="middle" class="name">RoomServiceFactory</text>
+  <line x1="450" y1="168" x2="750" y2="168" class="line"/>
+  <text x="470" y="200" class="member">- roomRepository</text>
+  <text x="470" y="224" class="member">- roomDetailsRepository</text>
+  <line x1="450" y1="242" x2="750" y2="242" class="line"/>
+  <text x="470" y="270" class="member">+ createRoomService(): IRoomService</text>
+
+  <rect x="825" y="118" width="285" height="160" class="box"/>
+  <rect x="825" y="118" width="285" height="56" class="head"/>
+  <text x="967" y="141" text-anchor="middle" class="stereo">&lt;&lt;interface&gt;&gt;</text>
+  <text x="967" y="163" text-anchor="middle" class="name">IRoomService</text>
+  <line x1="825" y1="174" x2="1110" y2="174" class="line"/>
+  <text x="845" y="206" class="member">+ getAllRooms()</text>
+  <text x="845" y="230" class="member">+ getRoomDetails(id)</text>
+  <text x="845" y="254" class="member">+ createRoom(request)</text>
+
+  <rect x="825" y="420" width="285" height="130" class="box"/>
+  <rect x="825" y="420" width="285" height="48" class="head"/>
+  <text x="967" y="450" text-anchor="middle" class="name">ProxyRoomService</text>
+  <line x1="825" y1="468" x2="1110" y2="468" class="line"/>
+  <text x="845" y="500" class="member">- realRoomService</text>
+  <text x="845" y="524" class="member">+ delegates heavy calls</text>
+
+  <rect x="450" y="420" width="300" height="130" class="box"/>
+  <rect x="450" y="420" width="300" height="48" class="repo"/>
+  <text x="600" y="450" text-anchor="middle" class="name">Repositories</text>
+  <line x1="450" y1="468" x2="750" y2="468" class="line"/>
+  <text x="470" y="500" class="member">RoomRepository</text>
+  <text x="470" y="524" class="member">RoomDetailsRepository</text>
+
+  <path d="M 350 210 L 450 210" class="rel" marker-end="url(#associationArrow)"/>
+  <text x="370" y="197" class="label">asks factory for service</text>
+  <path d="M 750 210 L 825 210" class="rel" marker-end="url(#associationArrow)"/>
+  <text x="762" y="197" class="label">returns abstraction</text>
+  <path d="M 967 420 L 967 278" class="rel" marker-end="url(#inheritanceArrow)"/>
+  <path d="M 750 270 L 825 468" class="rel" marker-end="url(#associationArrow)"/>
+  <text x="775" y="372" class="label">creates concrete proxy</text>
+  <path d="M 600 290 L 600 420" class="rel" marker-end="url(#associationArrow)"/>
+  <text x="618" y="358" class="label">injects repositories</text>
+
+  <text x="590" y="650" text-anchor="middle" class="label">Result: RoomController depends on IRoomService while creation details stay inside RoomServiceFactory.</text>
+</svg>
