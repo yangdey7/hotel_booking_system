@@ -109,7 +109,7 @@ const StaffSignup = () => {
                     type="text"
                     className="form-control form-control-lg"
                     name="name"
-                    placeholder="John Doe"
+                    placeholder="Enter your full name"
                     value={formData.name}
                     onChange={handleChange}
                     required
@@ -127,7 +127,7 @@ const StaffSignup = () => {
                     type="email"
                     className="form-control form-control-lg"
                     name="email"
-                    placeholder="staff@lankastay.com"
+                    placeholder="staff@gmail.com"
                     value={formData.email}
                     onChange={handleChange}
                     required

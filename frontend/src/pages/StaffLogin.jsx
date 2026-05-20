@@ -93,7 +93,7 @@ const StaffLogin = () => {
                     type="email"
                     className="form-control form-control-lg"
                     name="email"
-                    placeholder="staff@lankastay.com"
+                    placeholder="staff@gmail.com"
                     value={formData.email}
                     onChange={handleChange}
                     required
