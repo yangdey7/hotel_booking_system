@@ -72,8 +72,8 @@
   <line x1="430" y1="632" x2="690" y2="632" class="line"/>
   <text x="450" y="658" class="member">- price</text>
 
-  <path d="M 330 190 L 395 190 L 395 292 L 410 292 L 410 240 L 430 240" class="rel" marker-end="url(#associationArrow)"/>
-  <text x="330" y="282" class="label">delegates pricing to</text>
+  <path d="M 330 190 L 430 190" class="rel" marker-end="url(#associationArrow)"/>
+  <text x="345" y="178" class="label">delegates pricing to</text>
 
   <path d="M 690 208 L 790 208" class="rel" marker-end="url(#associationArrow)"/>
   <text x="715" y="196" class="label">selects</text>
