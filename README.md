@@ -69,16 +69,22 @@ The system leverages eight key patterns to ensure modularity, low coupling, and 
 - Goal: Add optional hotel services to a booking without changing the base room booking object.
 - Implementation: BaseRoomBookingCost is wrapped by HotelServiceCostDecorator for each selected HotelService.
 - Benefit: New add-on service pricing can be introduced without rewriting the booking total calculation.
+- ClassDiagram: ./assets/DecoratorClassDiagram.svg
+![Class Diagram for Decorator Pattern](assets/DecoratorClassDiagram.svg)
 
 4.7. Strategy Pattern
 - Goal: Support different room pricing rules without hard-coding pricing logic inside BookingService.
 - Implementation: RoomPricingService selects a RoomPricingStrategy, such as StandardRoomPricingStrategy, WeekendRoomPricingStrategy, or SeasonalRoomPricingStrategy.
 - Benefit: Seasonal, weekend, promotional, or member pricing can be added by introducing a new strategy class.
+- ClassDiagram: ./assets/StrategyClassDiagram.svg
+![Class Diagram for Strategy Pattern](assets/StrategyClassDiagram.svg)
 
 4.8. Chain of Responsibility Pattern
 - Goal: Split booking validation into independent validation steps.
 - Implementation: BookingValidationChain passes the request through guest detail, date range, room availability, and service selection handlers.
 - Benefit: Each validation rule can be changed or extended without turning BookingService into a large conditional block.
+- ClassDiagram: ./assets/ChainOfResponsibilityClassDiagram.svg
+![Class Diagram for Chain of Responsibility Pattern](assets/ChainOfResponsibilityClassDiagram.svg)
 
 5. Installation and Setup
 

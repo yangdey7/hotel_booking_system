@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <marker id="inheritanceArrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M 12 7 L 2 2 L 2 12 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+    </marker>
+    <marker id="associationArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 10 6 L 2 2 L 2 10 Z" fill="#1f2937"/>
+    </marker>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 400 15px Arial, sans-serif; fill: #4b5563; }
+      .class-box { fill: #ffffff; stroke: #1f2937; stroke-width: 2; rx: 8; }
+      .header { fill: #dbeafe; stroke: #1f2937; stroke-width: 2; }
+      .model-header { fill: #dcfce7; stroke: #1f2937; stroke-width: 2; }
+      .external-header { fill: #fef3c7; stroke: #1f2937; stroke-width: 2; }
+      .class-name { font: 700 16px Arial, sans-serif; fill: #111827; }
+      .stereo { font: 400 13px Arial, sans-serif; fill: #374151; }
+      .member { font: 400 14px Consolas, monospace; fill: #111827; }
+      .line { stroke: #1f2937; stroke-width: 1.5; }
+      .rel { stroke: #1f2937; stroke-width: 2; fill: none; }
+      .label { font: 400 13px Arial, sans-serif; fill: #374151; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="600" y="42" text-anchor="middle" class="title">Decorator Pattern Class Diagram</text>
+  <text x="600" y="66" text-anchor="middle" class="subtitle">Optional hotel services wrap the base room booking cost to build the final total.</text>
+
+  <!-- BookingCost interface -->
+  <rect x="455" y="105" width="290" height="135" class="class-box"/>
+  <rect x="455" y="105" width="290" height="56" class="header"/>
+  <text x="600" y="128" text-anchor="middle" class="stereo">&lt;&lt;interface&gt;&gt;</text>
+  <text x="600" y="150" text-anchor="middle" class="class-name">BookingCost</text>
+  <line x1="455" y1="161" x2="745" y2="161" class="line"/>
+  <text x="475" y="195" class="member">+ getTotal(): double</text>
+
+  <!-- BaseRoomBookingCost -->
+  <rect x="90" y="330" width="320" height="170" class="class-box"/>
+  <rect x="90" y="330" width="320" height="48" class="header"/>
+  <text x="250" y="360" text-anchor="middle" class="class-name">BaseRoomBookingCost</text>
+  <line x1="90" y1="378" x2="410" y2="378" class="line"/>
+  <text x="110" y="410" class="member">- basePrice: double</text>
+  <line x1="90" y1="432" x2="410" y2="432" class="line"/>
+  <text x="110" y="464" class="member">+ getTotal(): double</text>
+
+  <!-- BookingCostDecorator -->
+  <rect x="455" y="330" width="320" height="190" class="class-box"/>
+  <rect x="455" y="330" width="320" height="58" class="header"/>
+  <text x="615" y="353" text-anchor="middle" class="stereo">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="615" y="376" text-anchor="middle" class="class-name">BookingCostDecorator</text>
+  <line x1="455" y1="388" x2="775" y2="388" class="line"/>
+  <text x="475" y="420" class="member"># bookingCost: BookingCost</text>
+  <line x1="455" y1="442" x2="775" y2="442" class="line"/>
+  <text x="475" y="474" class="member">+ getTotal(): double</text>
+
+  <!-- HotelServiceCostDecorator -->
+  <rect x="455" y="590" width="320" height="145" class="class-box"/>
+  <rect x="455" y="590" width="320" height="48" class="header"/>
+  <text x="615" y="620" text-anchor="middle" class="class-name">HotelServiceCostDecorator</text>
+  <line x1="455" y1="638" x2="775" y2="638" class="line"/>
+  <text x="475" y="670" class="member">- service: HotelService</text>
+  <line x1="455" y1="692" x2="775" y2="692" class="line"/>
+  <text x="475" y="720" class="member">+ getTotal(): double</text>
+
+  <!-- Booking -->
+  <rect x="850" y="145" width="270" height="150" class="class-box"/>
+  <rect x="850" y="145" width="270" height="48" class="model-header"/>
+  <text x="985" y="175" text-anchor="middle" class="class-name">Booking</text>
+  <line x1="850" y1="193" x2="1120" y2="193" class="line"/>
+  <text x="870" y="225" class="member">- basePrice: Double</text>
+  <text x="870" y="249" class="member">- services: List&lt;HotelService&gt;</text>
+  <line x1="850" y1="266" x2="1120" y2="266" class="line"/>
+  <text x="870" y="288" class="member">+ calculateTotal(): void</text>
+
+  <!-- HotelService -->
+  <rect x="850" y="590" width="270" height="120" class="class-box"/>
+  <rect x="850" y="590" width="270" height="48" class="external-header"/>
+  <text x="985" y="620" text-anchor="middle" class="class-name">HotelService</text>
+  <line x1="850" y1="638" x2="1120" y2="638" class="line"/>
+  <text x="870" y="670" class="member">- name: String</text>
+  <text x="870" y="694" class="member">- price: double</text>
+
+  <!-- Inheritance relationships -->
+  <path d="M 250 330 L 250 265 L 520 265 L 520 240" class="rel" marker-end="url(#inheritanceArrow)"/>
+  <path d="M 615 330 L 615 240" class="rel" marker-end="url(#inheritanceArrow)"/>
+  <path d="M 615 590 L 615 520" class="rel" marker-end="url(#inheritanceArrow)"/>
+
+  <!-- Composition/delegation relationships -->
+  <path d="M 775 420 L 825 420 L 825 173 L 745 173" class="rel" marker-end="url(#associationArrow)"/>
+  <text x="800" y="410" class="label">wraps</text>
+
+  <path d="M 850 262 L 745 195" class="rel" marker-end="url(#associationArrow)"/>
+  <text x="782" y="218" class="label">uses to price</text>
+
+  <path d="M 775 665 L 850 665" class="rel" marker-end="url(#associationArrow)"/>
+  <text x="790" y="654" class="label">adds price from</text>
+</svg>
