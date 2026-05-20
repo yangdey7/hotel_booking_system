@@ -37,7 +37,6 @@ const Sidebar = () => {
                     </span>
                     <div>
                         <h2 className="staff-brand-title m-0 fw-bold">Hotel Booking System</h2>
-                        <div className="staff-brand-subtitle">Staff Panel</div>
                     </div>
                 </div>
                 <nav className="nav flex-column flex-grow-1 py-3">
