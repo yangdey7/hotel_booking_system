@@ -94,8 +94,8 @@
   <path d="M 360 210 L 410 210" class="rel" marker-end="url(#associationArrow)"/>
   <text x="365" y="198" class="label">selects</text>
 
-  <path d="M 900 205 L 360 205" class="rel" marker-end="url(#associationArrow)"/>
-  <text x="655" y="195" class="label">delegates pricing to</text>
+  <path d="M 900 205 L 865 205 L 865 320 L 380 320 L 380 255 L 360 255" class="rel" marker-end="url(#associationArrow)"/>
+  <text x="600" y="313" class="label">delegates pricing to</text>
 
   <path d="M 620 575 L 620 640" class="rel" marker-end="url(#associationArrow)"/>
   <text x="635" y="615" class="label">prices</text>
