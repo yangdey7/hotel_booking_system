@@ -28,7 +28,7 @@ The system fulfills the following objectives:
 - Optimized Performance: Utilizes lazy-loading for faster initial response times.
 
 4. Design Patterns Implemented (Architectural Deep Dive)
-The system leverages five key patterns to ensure modularity, low coupling, and maintainability.
+The system leverages eight key patterns to ensure modularity, low coupling, and maintainability.
 
 4.1. State Pattern 
 - Goal: Simplify and manage complex booking state transitions.
@@ -65,6 +65,21 @@ The system leverages five key patterns to ensure modularity, low coupling, and m
 - ClassDiagram: ./assets/ProxyClassDiagram.png
 ![Class Diagram for Proxy Pattern](assets/ProxyClassDiagram.png)
 
+4.6. Decorator Pattern
+- Goal: Add optional hotel services to a booking without changing the base room booking object.
+- Implementation: BaseRoomBookingCost is wrapped by HotelServiceCostDecorator for each selected HotelService.
+- Benefit: New add-on service pricing can be introduced without rewriting the booking total calculation.
+
+4.7. Strategy Pattern
+- Goal: Support different room pricing rules without hard-coding pricing logic inside BookingService.
+- Implementation: RoomPricingService selects a RoomPricingStrategy, such as StandardRoomPricingStrategy, WeekendRoomPricingStrategy, or SeasonalRoomPricingStrategy.
+- Benefit: Seasonal, weekend, promotional, or member pricing can be added by introducing a new strategy class.
+
+4.8. Chain of Responsibility Pattern
+- Goal: Split booking validation into independent validation steps.
+- Implementation: BookingValidationChain passes the request through guest detail, date range, room availability, and service selection handlers.
+- Benefit: Each validation rule can be changed or extended without turning BookingService into a large conditional block.
+
 5. Installation and Setup
 
 Follow these steps to get the system running locally:
@@ -100,7 +115,7 @@ The application should open in your browser (usually at http://localhost:3000).
 6. Workflow Diagrams
 
 Guest Booking Workflow
-This flowchart illustrates the primary user journey, showcasing the interplay of the five design patterns:
+This flowchart illustrates the primary user journey, showcasing the interplay of the design patterns:
 - ./assets/GuestWorkFlow.png
 ![Guest Booking Workflow Diagram](assets/GuestWorkFlow.png)
 
