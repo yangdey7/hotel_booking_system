@@ -50,7 +50,11 @@ const Room = () => {
         const styleSheet = document.createElement("style");
         styleSheet.type = "text/css";
         styleSheet.id = styleSheetId;
-        styleSheet.innerText = INJECTED_STRIPED_CSS;
+        styleSheet.innerText =
+          INJECTED_STRIPED_CSS +
+          "\n.rooms-table tbody tr:nth-child(even){background-color:rgba(241,250,238,0.75)!important;}" +
+          "\n.rooms-table tbody tr:hover{background-color:rgba(244,162,97,0.14)!important;}" +
+          "\n.rooms-table .btn{border-radius:6px!important;}";
         document.head.appendChild(styleSheet);
       }
     }
@@ -107,19 +111,19 @@ const Room = () => {
   // Removed Pagination Controls and related variables (totalElements, totalPages, number)
 
   return (
-    <div className="container-fluid pt-4">
+    <div className="container-fluid py-4">
       {/* Header and Action Button */}
-      <div className="d-flex justify-content-between align-items-center mb-3">
+      <div className="staff-page-header d-flex justify-content-between align-items-center mb-4">
         <div>
-          <h4 className="mb-2">Rooms</h4>
+          <h4 className="staff-page-title mb-2">Rooms</h4>
 
-          <p className="text-muted mb-0">
+          <p className="staff-page-subtitle mb-0">
             {loading ? "Loading..." : `Showing ${rooms.length} results`}
           </p>
         </div>
         <div>
           <button 
-            className="btn btn-primary rounded-0"
+            className="staff-primary-btn btn"
             onClick={handleListNewRoom}
           >
             List new room
@@ -131,15 +135,15 @@ const Room = () => {
 
       {loading && (
         <div className="text-center py-5">
-          <div className="spinner-border" role="status"></div>
+          <div className="spinner-border text-secondary" role="status"></div>
           <p className="mt-2">Loading rooms...</p>
         </div>
       )}
 
       {!loading && rooms.length > 0 && (
-        <div className="table-responsive">
-          <table className="table table-borderless align-middle rooms-table">
-            <thead style={{ borderBlock: "1px solid #dee2e6" }}>
+        <div className="staff-surface table-responsive">
+          <table className="staff-table table table-borderless align-middle rooms-table">
+            <thead>
               <tr className="text-muted small">
                 <th>Room Number</th>
                 <th>Room Type</th>
@@ -161,15 +165,15 @@ const Room = () => {
                   {/* Action Column */}
                   <td>
                     <button
-                      className="btn btn-sm me-2 rounded-0"
-                      style={{ border: "1px solid #0d6efd", color: "#0d6efd", width: '70px' }}
+                      className="staff-outline-btn btn btn-sm me-2"
+                      style={{ width: '70px' }}
                       onClick={() => handleEditRoom(room.roomID)}
                     >
                       Edit
                     </button>
                     <button
-                      className="btn btn-sm rounded-0"
-                      style={{ backgroundColor: "#0d6efd", color: "white", width: '70px' }}
+                      className="staff-primary-btn btn btn-sm"
+                      style={{ width: '70px' }}
                       onClick={() => handleDeleteRoom(room.roomID)}
                     >
                       Delete

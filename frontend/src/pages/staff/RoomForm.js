@@ -357,11 +357,14 @@ const RoomForm = ({ initialData = {}, isEdit = false }) => {
   };
 
   return (
-    <div className="container-fluid pt-4">
-      <h4 className="mb-2">{isEdit ? "Edit Room" : "List a new room"}</h4>
+    <div className="container-fluid py-4">
+      <div className="staff-page-header mb-4">
+        <h4 className="staff-page-title mb-2">{isEdit ? "Edit Room" : "List a new room"}</h4>
+        <p className="staff-page-subtitle mb-0">Manage room details using the same hotel booking workspace.</p>
+      </div>
       {error && <div className="alert alert-danger">{error}</div>}
-      <div className="mb-4">
-        <div className="card-body">
+      <div className="staff-surface mb-4">
+        <div className="p-4">
           <form onSubmit={handleSubmit}>
             <div className="row g-4">
               {/* Text/Select Fields (already working) */}
@@ -371,7 +374,7 @@ const RoomForm = ({ initialData = {}, isEdit = false }) => {
                 </label>
                 <input
                   type="text"
-                  className="form-control rounded-0"
+                  className="form-control rounded-3"
                   id="roomNumber"
                   name="roomNumber"
                   value={formData.roomNumber}
@@ -384,7 +387,7 @@ const RoomForm = ({ initialData = {}, isEdit = false }) => {
                   Room Type
                 </label>
                 <select
-                  className="form-select rounded-0"
+                  className="form-select rounded-3"
                   id="type"
                   name="type"
                   value={formData.type}
@@ -404,7 +407,7 @@ const RoomForm = ({ initialData = {}, isEdit = false }) => {
                 </label>
                 <input
                   type="number"
-                  className="form-control rounded-0"
+                  className="form-control rounded-3"
                   id="price"
                   name="price"
                   value={formData.price}
@@ -418,7 +421,7 @@ const RoomForm = ({ initialData = {}, isEdit = false }) => {
                 </label>
                 <input
                   type="number"
-                  className="form-control rounded-0"
+                  className="form-control rounded-3"
                   id="capacity"
                   name="capacity"
                   value={formData.capacity}
@@ -431,7 +434,7 @@ const RoomForm = ({ initialData = {}, isEdit = false }) => {
                   Detailed Description
                 </label>
                 <textarea
-                  className="form-control rounded-0"
+                  className="form-control rounded-3"
                   id="detailedDescription"
                   name="detailedDescription"
                   value={formData.detailedDescription}
@@ -447,7 +450,7 @@ const RoomForm = ({ initialData = {}, isEdit = false }) => {
                 </label>
                 <input
                   type="file"
-                  className="form-control rounded-0"
+                  className="form-control rounded-3"
                   id="thumbnailImage"
                   name="thumbnailImage"
                   onChange={handleFileChange}
@@ -473,7 +476,7 @@ const RoomForm = ({ initialData = {}, isEdit = false }) => {
                 </label>
                 <input
                   type="file"
-                  className="form-control rounded-0"
+                  className="form-control rounded-3"
                   id="images"
                   name="images"
                   multiple
@@ -499,7 +502,7 @@ const RoomForm = ({ initialData = {}, isEdit = false }) => {
             <div className="mt-4">
               <button
                 type="submit"
-                className="btn btn-primary rounded-0 px-4 py-2"
+                className="staff-primary-btn btn px-4 py-2"
                 disabled={loading}
               >
                 {loading

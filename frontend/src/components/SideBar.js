@@ -2,18 +2,21 @@ import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
     FaHome,
+    FaHotel,
     FaHandsHelping,
     FaUsers,
     FaSignOutAlt
 } from 'react-icons/fa';
-import { SiStaffbase } from "react-icons/si";
 
 const Sidebar = () => {
     const location = useLocation();
     const navigate = useNavigate();
 
     const isActive = (path) => {
-        return location.pathname === path;
+        if (path === "/staff/home") {
+            return location.pathname === path || location.pathname.startsWith("/staff/booking-detail");
+        }
+        return location.pathname === path || location.pathname.startsWith(`${path}/`);
     };
 
     const handlelogout = () => {
@@ -27,43 +30,44 @@ const Sidebar = () => {
 
     return (
         <>
-            <div className="d-flex flex-column flex-shrink-0 vh-100 bg-light border-end" style={{ width: '256px' }}>
-                <div className="d-flex align-items-center py-3 px-4 border-bottom" style={{ height: '64px' }}>
-                    <SiStaffbase className='me-3' style={{ fontSize: '20px', color: '#003DFC' }} />
-                    <h2 className="m-0 fw-bold text-dark" style={{ fontSize: '18px' }}>Staff Panel</h2>
+            <div className="staff-sidebar d-flex flex-column flex-shrink-0 vh-100">
+                <div className="staff-brand d-flex align-items-center px-4 gap-3">
+                    <span className="staff-brand-icon d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                        <FaHotel size={18} />
+                    </span>
+                    <div>
+                        <h2 className="staff-brand-title m-0 fw-bold">Hotel Booking System</h2>
+                        <div className="staff-brand-subtitle">Staff Panel</div>
+                    </div>
                 </div>
                 <nav className="nav flex-column flex-grow-1 py-3">
                     <Link
                         to="/staff/home"
-                        className={`nav-link d-flex align-items-center px-4 py-3 border-start border-3 transition-colors ${isActive('/staff/home') ? 'bg-info bg-opacity-10 text-primary border-primary fw-semibold' : 'text-secondary'}`}
-                        style={{ '--bs-text-opacity': isActive('/staff/home') ? 1 : 0.8, transition: 'all 0.2s ease', borderColor: isActive('/staff/home') ? '#003DFC' : 'transparent', color: isActive('/staff/home') ? '#003DFC' : '#6b7280' }}
+                        className={`nav-link staff-nav-link d-flex align-items-center px-4 py-3 ${isActive('/staff/home') ? 'active fw-semibold' : ''}`}
                     >
-                        <FaUsers className="me-3 text-center" style={{ fontSize: '1.125rem', width: '20px' }} />
+                        <FaUsers className="staff-nav-icon me-3 text-center" style={{ fontSize: '1.125rem', width: '20px' }} />
                         <span className="fw-semibold" style={{ fontSize: '15px' }}>Bookings</span>
                     </Link>
 
                     <Link
                         to="/staff/room"
-                        className={`nav-link d-flex align-items-center px-4 py-3 border-start border-3 transition-colors ${isActive('/staff/room') ? 'bg-info bg-opacity-10 text-primary border-primary fw-semibold' : 'text-secondary'}`}
-                        style={{ '--bs-text-opacity': isActive('/staff/room') ? 1 : 0.8, transition: 'all 0.2s ease', borderColor: isActive('/staff/room') ? '#003DFC' : 'transparent', color: isActive('/staff/room') ? '#003DFC' : '#6b7280' }}
+                        className={`nav-link staff-nav-link d-flex align-items-center px-4 py-3 ${isActive('/staff/room') ? 'active fw-semibold' : ''}`}
                     >
-                        <FaHome className="me-3 text-center" style={{ fontSize: '1.125rem', width: '20px' }} />
+                        <FaHome className="staff-nav-icon me-3 text-center" style={{ fontSize: '1.125rem', width: '20px' }} />
                         <span className="fw-semibold" style={{ fontSize: '15px' }}>Room</span>
                     </Link>
 
                     <Link
                         to="/staff/service"
-                        className={`nav-link d-flex align-items-center px-4 py-3 border-start border-3 transition-colors ${isActive('/staff/service') ? 'bg-info bg-opacity-10 text-primary border-primary fw-semibold' : 'text-secondary'}`}
-                        style={{ '--bs-text-opacity': isActive('/staff/service') ? 1 : 0.8, transition: 'all 0.2s ease', borderColor: isActive('/staff/service') ? '#003DFC' : 'transparent', color: isActive('/staff/service') ? '#003DFC' : '#6b7280' }} >
-                        <FaHandsHelping className="me-3 text-center" style={{ fontSize: '1.125rem', width: '20px' }} />
+                        className={`nav-link staff-nav-link d-flex align-items-center px-4 py-3 ${isActive('/staff/service') ? 'active fw-semibold' : ''}`}
+                    >
+                        <FaHandsHelping className="staff-nav-icon me-3 text-center" style={{ fontSize: '1.125rem', width: '20px' }} />
                         <span className="fw-semibold" style={{ fontSize: '15px' }}>Service</span>
                     </Link>
                 </nav>
 
-                <div className="px-3 py-2 border-top">
-                    <button className="btn btn-link d-flex align-items-center w-100 text-decoration-none rounded-3 px-3 py-3 text-secondary" onClick={handlelogout}
-                        style={{ transition: 'all 0.2s ease' }}
-                    >
+                <div className="px-3 py-3" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.14)' }}>
+                    <button className="staff-logout btn btn-link d-flex align-items-center w-100 text-decoration-none px-3 py-3" onClick={handlelogout}>
                         <FaSignOutAlt className="me-3 text-center" style={{ fontSize: '1.125rem', width: '20px' }} />
                         <span className="fw-semibold" style={{ fontSize: '15px' }}>Log out</span>
                     </button>

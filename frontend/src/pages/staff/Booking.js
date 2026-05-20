@@ -11,8 +11,8 @@ const INJECTED_STRIPED_CSS = `
 
 /* Keep only the header bottom border */
 .booking-table thead tr {
-  border-bottom: 1px solid #dee2e6 !important;
-  border-top: 1px solid #dee2e6 !important;
+  border-bottom: 1px solid rgba(29, 53, 87, 0.12) !important;
+  border-top: 1px solid rgba(29, 53, 87, 0.12) !important;
 }
 
 /* Also remove Bootstrap table borders */
@@ -25,7 +25,7 @@ const INJECTED_STRIPED_CSS = `
 .booking-table .btn,
 .payment-btn,
 .dropdown-toggle {
-  border-radius: 0 !important;
+  border-radius: 6px !important;
 }
 
 /* === NEW: Fixed width for the Payment Column === */
@@ -37,6 +37,10 @@ const INJECTED_STRIPED_CSS = `
 .booking-table .payment-td .payment-btn {
     width: 100%;
     /* Keep width: 100% and let the container td control the overall column width */
+}
+
+.booking-table tbody tr {
+  cursor: pointer;
 }
 `;
 
@@ -91,18 +95,18 @@ const getAvailableTransitions = (currentStatus) => {
 const getStatusBadgeClass = (status) => {
   switch (status) {
     case "PENDING":
-      return "btn-outline-primary"; 
+      return ""; 
     case "CONFIRMED":
-      return "btn-outline-primary"; 
+      return ""; 
     case "CHECKED_IN":
-      return "btn-outline-primary"; 
+      return ""; 
     case "CHECKED_OUT":
     case "COMPLETED":
-      return "btn-outline-primary"; 
+      return ""; 
     case "CANCELED":
-      return "btn-outline-primary"; 
+      return ""; 
     default:
-      return "btn-outline-primary";
+      return "";
   }
 };
 
@@ -305,7 +309,7 @@ const Booking = () => {
   if (loading) {
     return (
       <div className="container-fluid pt-5 text-center">
-        <div className="spinner-border text-primary" role="status">
+        <div className="spinner-border text-secondary" role="status">
           <span className="visually-hidden">Loading...</span>
         </div>
         <p className="mt-2 text-muted">Loading bookings...</p>
@@ -314,23 +318,23 @@ const Booking = () => {
   }
 
   return (
-    <div className="container-fluid pt-4">
-      <div className="d-flex justify-content-between align-items-center mb-4">
+    <div className="container-fluid py-4">
+      <div className="staff-page-header d-flex justify-content-between align-items-center mb-4">
         <div>
-          <h3 className="mb-0">Bookings Dashboard</h3>
-          <p className="text-muted mb-0">
+          <h3 className="staff-page-title mb-1">Bookings Dashboard</h3>
+          <p className="staff-page-subtitle mb-0">
             Manage all existing reservations. ({bookings.length} total)
           </p>
         </div>
       </div>
 
       {bookings.length === 0 ? (
-        <div className="alert alert-info rounded-0 mt-4" role="alert">
+        <div className="alert alert-info rounded-3 mt-4" role="alert">
           No bookings found. Please ensure the backend is running and connected.
         </div>
       ) : (
-        <div className="table-responsive">
-          <table className="table align-middle booking-table">
+        <div className="staff-surface table-responsive">
+          <table className="staff-table table align-middle booking-table">
             <thead>
               <tr className="text-muted small">
                 <th>Room</th>
@@ -379,8 +383,8 @@ const Booking = () => {
                       <button
                         className={`btn btn-sm payment-btn ${
                           booking.paymentStatus === "PAID"
-                            ? "btn-primary" // Green for Paid
-                            : "btn-outline-primary" // Outline Red for Unpaid
+                            ? "staff-accent-btn"
+                            : "staff-outline-btn"
                         }`}
                         onClick={(e) => {
                           e.stopPropagation();
@@ -404,7 +408,7 @@ const Booking = () => {
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
-                          className={`btn btn-sm dropdown-toggle ${getStatusBadgeClass(
+                          className={`staff-outline-btn btn btn-sm dropdown-toggle ${getStatusBadgeClass(
                             booking.status
                           )}`}
                           type="button"

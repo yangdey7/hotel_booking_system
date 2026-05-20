@@ -28,17 +28,21 @@ const Header = () => {
   const { name, email } = staffDetails;
 
   return (
-    <header className="bg-white border-bottom sticky-top z-3 d-flex align-items-center justify-content-end px-4" style={{ height: '64px' }}>
-      
+    <header className="staff-header sticky-top z-3 d-flex align-items-center justify-content-between px-4">
+      <div>
+        <div className="staff-header-title fw-bold" style={{ fontSize: '18px', lineHeight: '1.2' }}>Staff Workspace</div>
+        <div className="staff-header-subtitle" style={{ fontSize: '13px', lineHeight: '1.2' }}>Manage rooms, services, and reservations</div>
+      </div>
+
       <div className="d-flex align-items-center gap-3">
-        <div className="bg-light rounded-circle d-flex align-items-center justify-content-center" style={{ width: '40px', height: '40px' }}>
-          <FaUser className="text-secondary" style={{ fontSize: '18px' }} />
+        <div className="staff-avatar rounded-circle d-flex align-items-center justify-content-center">
+          <FaUser style={{ fontSize: '18px' }} />
         </div>
         <div className="d-none d-md-flex flex-column">
           {/* Use the staffName from state */}
-          <div className="fw-semibold text-dark" style={{ fontSize: '14px', lineHeight: '1.2' }}>{name}</div>
+          <div className="fw-semibold staff-header-title" style={{ fontSize: '14px', lineHeight: '1.2' }}>{name}</div>
           {/* Use the staffEmail from state */}
-          <div className="text-secondary" style={{ fontSize: '12px', lineHeight: '1.2' }}>{email}</div>
+          <div className="staff-header-subtitle" style={{ fontSize: '12px', lineHeight: '1.2' }}>{email}</div>
         </div>
       </div>
     </header>

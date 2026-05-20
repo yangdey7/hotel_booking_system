@@ -73,15 +73,17 @@ const ServiceForm = () => {
   };
 
   return (
-    <div className="container-fluid pt-4">
+    <div className="container-fluid py-4">
       
       {/* Header Section */}
-      <h4 className="mb-2">List a new service</h4>
-      <p className="text-muted mb-4">The following are required fields to add to list a service to the visitors.</p>
+      <div className="staff-page-header mb-4">
+        <h4 className="staff-page-title mb-2">List a new service</h4>
+        <p className="staff-page-subtitle mb-0">The following fields add a service for hotel visitors.</p>
+      </div>
 
       {/* Form Card */}
-      <div className="mb-4">
-        <div className="card-body">
+      <div className="staff-surface mb-4">
+        <div className="p-4">
           <form onSubmit={handleSubmit}>
             <div className="row g-4"> 
               
@@ -90,7 +92,7 @@ const ServiceForm = () => {
                 <label htmlFor="name" className="form-label">Service Name</label>
                 <input 
                   type="text" 
-                  className="form-control rounded-0" 
+                  className="form-control rounded-3" 
                   id="name" 
                   name="name"
                   placeholder="Enter service name"
@@ -105,7 +107,7 @@ const ServiceForm = () => {
                 <label htmlFor="price" className="form-label">Service Price</label>
                 <input 
                   type="number" 
-                  className="form-control rounded-0" 
+                  className="form-control rounded-3" 
                   id="price" 
                   name="price"
                   placeholder="Enter service price"
@@ -120,7 +122,7 @@ const ServiceForm = () => {
                 <label htmlFor="validUntil" className="form-label">Valid Until</label>
                 <input 
                   type="date" 
-                  className="form-control rounded-0" 
+                  className="form-control rounded-3" 
                   id="validUntil" 
                   name="validUntil"
                   value={formData.validUntil}
@@ -134,7 +136,7 @@ const ServiceForm = () => {
               <div className="col-12">
                 <label htmlFor="description" className="form-label">Service Description</label>
                 <textarea
-                  className="form-control rounded-0" 
+                  className="form-control rounded-3" 
                   id="description" 
                   name="description"
                   rows="4"
@@ -151,7 +153,7 @@ const ServiceForm = () => {
             <div className="mt-4">
               <button 
                 type="submit" 
-                className="btn btn-primary rounded-0 px-4 py-2"
+                className="staff-primary-btn btn px-4 py-2"
                 disabled={submissionLoading}
               >
                 {submissionLoading ? 'Listing...' : 'List service'}

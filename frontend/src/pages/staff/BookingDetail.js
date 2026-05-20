@@ -44,8 +44,8 @@ const getStatusDisplay = (statusKey) => {
 
   return (
     <span
-      className="badge border border-primary text-primary fw-bold px-3 py-2"
-      style={{ fontSize: "0.9rem", backgroundColor: "#fff" }}
+      className="staff-soft-badge px-3 py-2"
+      style={{ fontSize: "0.9rem" }}
     >
       {status.name}
     </span>
@@ -57,8 +57,7 @@ const getPaymentDisplay = (paymentStatus) => {
   if (paymentStatus === "PAID") {
     return (
       <span
-        className="badge border border-primary text-primary fw-bold px-3 py-2"
-        style={{ backgroundColor: "#fff" }}
+        className="staff-soft-badge px-3 py-2"
       >
         PAID
       </span>
@@ -66,8 +65,7 @@ const getPaymentDisplay = (paymentStatus) => {
   }
   return (
     <span
-      className="badge border border-primary text-primary fw-bold px-3 py-2"
-      style={{ backgroundColor: "#fff" }}
+      className="staff-soft-badge px-3 py-2"
     >
       UNPAID
     </span>
@@ -216,16 +214,16 @@ const BookingDetail = () => {
   if (loading)
     return (
       <div className="container-fluid pt-5 text-center">
-        <div className="spinner-border text-primary"></div>
+        <div className="spinner-border text-secondary"></div>
       </div>
     );
 
   if (error || !booking)
     return (
       <div className="container-fluid pt-4">
-        <div className="alert alert-primary">{error}</div>
+        <div className="alert alert-info">{error}</div>
         <button
-          className="btn btn-outline-secondary mt-3"
+          className="staff-outline-btn btn mt-3"
           onClick={() => navigate("/staff/home")}
         >
           &larr; Back
@@ -241,25 +239,25 @@ const BookingDetail = () => {
   const isPaid = booking.paymentStatus === "PAID";
 
   return (
-    <div className="container-fluid pt-4">
+    <div className="container-fluid py-4">
       {/* HEADER UPDATED */}
-      <div className="d-flex justify-content-start align-items-center mb-4 border-bottom pb-3 gap-3">
+      <div className="staff-page-header d-flex justify-content-start align-items-center mb-4 gap-3">
         <button
-          className="btn btn-link text-decoration-none px-0"
+          className="staff-link btn btn-link text-decoration-none px-0"
           onClick={() => navigate(-1)}
         >
           &larr; Back
         </button>
 
-        <h3 className="mb-0">Booking Details</h3>
+        <h3 className="staff-page-title mb-0">Booking Details</h3>
       </div>
 
       <div className="row g-4">
         {/* LEFT COLUMN */}
         <div className="col-lg-8">
           {/* Status & Payment Card: shadow-sm REMOVED */}
-          <div className="card border-0 mb-4"> 
-            <div className="card-header bg-primary text-white p-3 d-flex justify-content-between align-items-center">
+          <div className="staff-card card border-0 mb-4"> 
+            <div className="staff-card-header card-header p-3 d-flex justify-content-between align-items-center">
               <h5 className="mb-0">Current Status & Payment</h5>
 
               {/* ✔ Outlined badge now has white background */}
@@ -276,8 +274,8 @@ const BookingDetail = () => {
                 <button
                   className={`btn btn-lg ${
                     isPaid
-                      ? "btn-outline-primary border-2 disabled text-primary fw-bold"
-                      : "btn-outline-primary"
+                      ? "staff-outline-btn border-2 disabled fw-bold"
+                      : "staff-primary-btn"
                   }`}
                   onClick={() => handlePaymentToggle(booking.paymentStatus)}
                   disabled={isUpdating || isPaid}
@@ -286,7 +284,7 @@ const BookingDetail = () => {
                 </button>
               </div>
 
-              <h5 className="mb-3 text-dark">Staff Actions (Next Status)</h5>
+              <h5 className="staff-page-title mb-3">Staff Actions (Next Status)</h5>
 
               {transitions.length > 0 ? (
                 <div className="btn-group w-100">
@@ -299,7 +297,7 @@ const BookingDetail = () => {
                     return (
                       <button
                         key={key}
-                        className="btn btn-outline-primary text-uppercase fw-bold"
+                        className="staff-outline-btn btn text-uppercase fw-bold"
                         onClick={() => handleStatusChange(key)}
                         disabled={isUpdating}
                       >
@@ -317,27 +315,27 @@ const BookingDetail = () => {
           </div>
 
           {/* DETAILS CARD: shadow-sm REMOVED */}
-          <div className="card border-0">
-            <div className="card-header bg-light p-3">
-              <h5 className="mb-0 text-dark">Details</h5>
+          <div className="staff-card card border-0">
+            <div className="card-header p-3" style={{ backgroundColor: "rgba(69, 123, 157, 0.08)" }}>
+              <h5 className="staff-page-title mb-0">Details</h5>
             </div>
             <div className="card-body">
               <div className="row border-bottom mb-3 pb-3">
-                <h6 className="text-primary mb-3">Guest Information</h6>
+                <h6 className="staff-page-title mb-3">Guest Information</h6>
                 <DetailItem title="Name" value={booking.guestName} />
                 <DetailItem title="Email" value={booking.guestEmail} />
                 <DetailItem title="Phone" value={booking.guestPhone || "N/A"} />
               </div>
 
               <div className="row border-bottom mb-3 pb-3">
-                <h6 className="text-primary mb-3">Room Information</h6>
+                <h6 className="staff-page-title mb-3">Room Information</h6>
                 <DetailItem title="Room Number" value={booking.roomNumber} />
                 <DetailItem title="Room Type" value={booking.roomType} />
                 <DetailItem title="Capacity" value={roomCapacity} />
               </div>
 
               <div className="row">
-                <h6 className="text-primary mb-3">Dates</h6>
+                <h6 className="staff-page-title mb-3">Dates</h6>
                 <DetailItem
                   title="Check-in Date"
                   value={formatDate(booking.checkInDate)}
@@ -355,10 +353,10 @@ const BookingDetail = () => {
         <div className="col-lg-4">
           {/* Financial Summary Card: shadow-sm REMOVED */}
           <div
-            className="card border-0 sticky-top"
+            className="staff-card card border-0 sticky-top"
             style={{ top: "20px" }}
           >
-            <div className="card-header bg-primary text-white p-3">
+            <div className="staff-card-header card-header p-3">
               <h4 className="mb-0">Financial Summary</h4>
             </div>
             <div className="card-body">
@@ -379,7 +377,7 @@ const BookingDetail = () => {
                       className="d-flex justify-content-between mb-1"
                     >
                       <span>{service.name}</span>
-                      <span className="fw-bold text-primary">
+                      <span className="fw-bold staff-accent-text">
                         +Nu. {(service.price || 0).toFixed(2)}
                       </span>
                     </div>
@@ -393,7 +391,7 @@ const BookingDetail = () => {
 
               <div className="d-flex justify-content-between pt-3">
                 <h4 className="fw-bold text-uppercase mb-0">Total Cost</h4>
-                <h3 className="text-primary fw-bolder mb-0">
+                <h3 className="staff-accent-text fw-bolder mb-0">
                   Nu. {(booking.totalPrice || 0).toFixed(2)}
                 </h3>
               </div>

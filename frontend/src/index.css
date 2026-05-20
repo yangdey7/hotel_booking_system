@@ -71,6 +71,214 @@ code {
   background-color: var(--accent-color) !important;
 }
 
+/* Staff workspace */
+.staff-shell {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.staff-sidebar {
+  width: 256px;
+  background-color: var(--primary-color);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.staff-brand {
+  min-height: 72px;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.staff-brand-icon {
+  width: 36px;
+  height: 36px;
+  background-color: var(--accent-color);
+  color: #fff;
+}
+
+.staff-brand-title {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.staff-brand-subtitle {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.staff-nav-link {
+  color: rgba(255, 255, 255, 0.76) !important;
+  border-left: 3px solid transparent;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.staff-nav-link:hover,
+.staff-nav-link.active {
+  color: #fff !important;
+  background-color: rgba(244, 162, 97, 0.16);
+  border-left-color: var(--accent-color);
+}
+
+.staff-nav-icon {
+  color: currentColor;
+}
+
+.staff-logout {
+  color: rgba(255, 255, 255, 0.76) !important;
+  border-radius: 8px;
+}
+
+.staff-logout:hover {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.staff-header {
+  min-height: 72px;
+  background-color: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(29, 53, 87, 0.12);
+}
+
+.staff-header-title,
+.staff-page-title {
+  color: var(--primary-color);
+}
+
+.staff-header-subtitle,
+.staff-page-subtitle {
+  color: var(--secondary-color) !important;
+}
+
+.staff-avatar {
+  width: 42px;
+  height: 42px;
+  color: var(--secondary-color);
+  background-color: var(--background-color);
+  border: 1px solid rgba(69, 123, 157, 0.24);
+}
+
+.staff-content {
+  background-color: var(--background-color);
+}
+
+.staff-page-header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(29, 53, 87, 0.12);
+}
+
+.staff-surface,
+.staff-card {
+  background-color: #fff !important;
+  border: 1px solid rgba(29, 53, 87, 0.1) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(29, 53, 87, 0.08) !important;
+}
+
+.staff-surface:hover,
+.staff-card:hover {
+  transform: none !important;
+  box-shadow: 0 8px 24px rgba(29, 53, 87, 0.08) !important;
+}
+
+.staff-table {
+  margin-bottom: 0;
+}
+
+.staff-table thead {
+  background-color: rgba(69, 123, 157, 0.08);
+  border-block: 1px solid rgba(29, 53, 87, 0.12);
+}
+
+.staff-table thead th {
+  background-color: rgba(69, 123, 157, 0.08) !important;
+}
+
+.staff-table th {
+  color: var(--primary-color) !important;
+  font-weight: 700;
+}
+
+.staff-table td {
+  color: var(--text-color) !important;
+}
+
+.staff-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.staff-table tbody tr:nth-child(even) {
+  background-color: rgba(241, 250, 238, 0.75) !important;
+}
+
+.staff-table tbody tr:nth-child(even) > * {
+  background-color: rgba(241, 250, 238, 0.75) !important;
+}
+
+.staff-table tbody tr:hover {
+  background-color: rgba(244, 162, 97, 0.14) !important;
+}
+
+.staff-table tbody tr:hover > * {
+  background-color: rgba(244, 162, 97, 0.14) !important;
+}
+
+.staff-primary-btn {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: #fff !important;
+}
+
+.staff-primary-btn:hover {
+  background-color: #152942 !important;
+  border-color: #152942 !important;
+  color: #fff !important;
+}
+
+.staff-accent-btn {
+  background-color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  color: #fff !important;
+}
+
+.staff-outline-btn {
+  background-color: #fff !important;
+  border-color: var(--secondary-color) !important;
+  color: var(--secondary-color) !important;
+}
+
+.staff-outline-btn:hover {
+  background-color: var(--secondary-color) !important;
+  color: #fff !important;
+}
+
+.staff-card-header {
+  background-color: var(--primary-color) !important;
+  color: #fff !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+
+.staff-soft-badge {
+  display: inline-block;
+  background-color: rgba(241, 250, 238, 0.95);
+  border: 1px solid rgba(69, 123, 157, 0.28);
+  color: var(--primary-color);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.staff-accent-text {
+  color: var(--accent-color) !important;
+}
+
+.staff-link {
+  color: var(--secondary-color) !important;
+}
+
+.staff-link:hover {
+  color: var(--primary-color) !important;
+}
+
 /* Custom Styles */
 .navbar-brand {
   font-weight: 700;

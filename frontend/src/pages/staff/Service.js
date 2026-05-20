@@ -4,28 +4,15 @@ import { getApiBaseUrl } from '../../config/api';
 
 // --- CSS AS JAVASCRIPT STRING (ENSURING STRIPING WORKS ACROSS ALL TABLES) ---
 const INJECTED_SERVICE_CSS = `
-  /* HIGH SPECIFICITY FIX FOR STRIPING */
-  
-  .services-table tbody tr {
-    /* Set all rows to transparent background first */
-    background-color: transparent !important;
-  }
-  
-  /* Select every EVEN row (2nd, 4th, 6th, etc.) and apply the desired light gray color */
-  .services-table tbody tr:nth-child(even) {
-    background-color: #F8F8FD !important; 
-  }
-
   /* Ensure text remains bold for Service Name (1st) and Service Price (3rd) columns */
   .services-table td:nth-child(1), 
   .services-table td:nth-child(3) {
-    font-weight: bold;
+    font-weight: 700;
   }
 
-  /* Match button style closely to the image (sharp corners) */
   .services-table .btn {
-    border-radius: 0 !important;
-    padding: 0.25rem 0.75rem; /* Adjust padding for visual consistency */
+    border-radius: 6px !important;
+    padding: 0.25rem 0.75rem;
   }
 `;
 
@@ -111,7 +98,8 @@ const Service = () => {
 
   if (loading) {
     return (
-        <div className="container-fluid pt-4 text-center">
+        <div className="container-fluid py-4 text-center">
+            <div className="spinner-border text-secondary" role="status"></div>
             <p>Loading services...</p>
         </div>
     );
@@ -119,24 +107,24 @@ const Service = () => {
 
   if (error) {
     return (
-        <div className="container-fluid pt-4">
+        <div className="container-fluid py-4">
             <div className="alert alert-danger">{error}</div>
         </div>
     );
   }
 
   return (
-    <div className="container-fluid pt-4">
+    <div className="container-fluid py-4">
       
       {/* Header and Action Button */}
-      <div className="d-flex justify-content-between align-items-center mb-3">
+      <div className="staff-page-header d-flex justify-content-between align-items-center mb-4">
         <div>
-          <h4 className="mb-2">Service</h4>
-          <p className="text-muted mb-0">Showing {services.length} results</p>
+          <h4 className="staff-page-title mb-2">Service</h4>
+          <p className="staff-page-subtitle mb-0">Showing {services.length} results</p>
         </div>
         <div>
           <button 
-            className="btn btn-primary rounded-0"
+            className="staff-primary-btn btn"
             onClick={handleListNewService}
           >
             List new service
@@ -144,10 +132,10 @@ const Service = () => {
         </div>
       </div>
       
-      <div className="table-responsive">
+      <div className="staff-surface table-responsive">
         {/* Using custom class 'services-table' for CSS striping */}
-        <table className="table table-borderless align-middle services-table"> 
-          <thead style={{ borderBlock: '1px solid #dee2e6' }}>
+        <table className="staff-table table table-borderless align-middle services-table"> 
+          <thead>
             <tr className="text-muted small">
               <th>Service Name</th>
               <th>Description</th>
@@ -181,7 +169,7 @@ const Service = () => {
                       {/* Action Column */}
                       <td>
                         <button
-                          className="btn btn-primary btn-sm rounded-0"
+                          className="staff-primary-btn btn btn-sm"
                           onClick={() => handleDeleteService(service.id)}
                         >
                           Delete

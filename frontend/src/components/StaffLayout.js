@@ -4,14 +4,14 @@ import Header from './StaffHeader';
 
 const StaffLayout = ({ children }) => {
   return (
-    <div className="d-flex vh-100 overflow-hidden bg-white">
+    <div className="staff-shell d-flex vh-100 overflow-hidden">
       <Sidebar />
       <div className="flex-grow-1 d-flex flex-column vh-100 overflow-hidden">
         <Header />
 
-        <div className="flex-grow-1 overflow-auto p-3">
+        <main className="staff-content flex-grow-1 overflow-auto p-4">
           {children}
-        </div>
+        </main>
       </div>
     </div>
   )
