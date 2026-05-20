@@ -62,8 +62,8 @@ The system leverages eight key patterns to ensure modularity, low coupling, and 
 - Goal: Improve performance and responsiveness by delaying the loading of heavy resources.
 - Implementation: A Virtual Proxy represents each room's high-resolution image/data. When the user loads the room list, only lightweight details are shown. The heavy image is fetched only when the user clicks "View Details".
 - Benefit: Faster initial page loading, reduced server load, and enhanced user experience via lazy loading.
-- ClassDiagram: ./assets/ProxyClassDiagram.png
-![Class Diagram for Proxy Pattern](assets/ProxyClassDiagram.png)
+- ClassDiagram: ./assets/ProxyClassDiagram.svg
+![Class Diagram for Proxy Pattern](assets/ProxyClassDiagram.svg)
 
 4.6. Decorator Pattern
 - Goal: Add optional hotel services to a booking without changing the base room booking object.
