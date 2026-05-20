@@ -9,15 +9,15 @@ import com.hbs.backend.model.Booking;
 import com.hbs.backend.model.HotelService;
 import com.hbs.backend.model.Room;
 import com.hbs.backend.repository.BookingRepository;
-import com.hbs.backend.repository.RoomRepository;
+import com.hbs.backend.pricing.RoomPricingService;
 import com.hbs.backend.state.BookingState;
+import com.hbs.backend.validation.booking.BookingValidationChain;
+import com.hbs.backend.validation.booking.BookingValidationContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -26,24 +26,27 @@ import java.util.stream.Collectors;
 public class BookingService {
 
     private final BookingRepository bookingRepository;
-    private final RoomRepository roomRepository;
-    private final HotelServiceService hotelServiceService;
+    private final RoomInventoryService roomInventoryService;
+    private final GuestNotificationService guestNotificationService;
+    private final Map<String, BookingState> stateMap;
+    private final BookingValidationChain bookingValidationChain;
+    private final RoomPricingService roomPricingService;
 
     @Autowired
-    private RoomInventoryService roomInventoryService;
-
-
-    @Autowired
-    private GuestNotificationService guestNotificationService;
-
-    @Autowired
-    private Map<String, BookingState> stateMap;
-
-    @Autowired
-    public BookingService(BookingRepository bookingRepository, RoomRepository roomRepository, HotelServiceService hotelServiceService) {
+    public BookingService(
+            BookingRepository bookingRepository,
+            RoomInventoryService roomInventoryService,
+            GuestNotificationService guestNotificationService,
+            Map<String, BookingState> stateMap,
+            BookingValidationChain bookingValidationChain,
+            RoomPricingService roomPricingService
+    ) {
         this.bookingRepository = bookingRepository;
-        this.roomRepository = roomRepository;
-        this.hotelServiceService = hotelServiceService;
+        this.roomInventoryService = roomInventoryService;
+        this.guestNotificationService = guestNotificationService;
+        this.stateMap = stateMap;
+        this.bookingValidationChain = bookingValidationChain;
+        this.roomPricingService = roomPricingService;
     }
 
     private BookingContext createAndAttachContext(Booking booking) {
@@ -57,7 +60,8 @@ public class BookingService {
     }
 
     private BookingResponse mapToBookingResponse(Booking booking) {
-        List<ServiceSummary> serviceSummaries = booking.getServices().stream()
+        List<HotelService> services = booking.getServices() != null ? booking.getServices() : List.of();
+        List<ServiceSummary> serviceSummaries = services.stream()
                 .filter(java.util.Objects::nonNull) // <-- ADDED: Filter out null services
                 .map(s -> new ServiceSummary(
                         s.getId(),
@@ -99,32 +103,15 @@ public class BookingService {
 
     @Transactional
     public BookingResponse createBooking(BookingRequest request) {
-        if (request.getCheckInDate().isBefore(LocalDate.now()) || !request.getCheckInDate().isBefore(request.getCheckOutDate())) {
-            throw new IllegalArgumentException("Invalid check-in/check-out dates.");
-        }
+        BookingValidationContext validationContext = bookingValidationChain.validate(request);
+        Room room = validationContext.getRoom();
+        List<HotelService> services = validationContext.getServices();
+        double basePrice = roomPricingService.calculateBasePrice(
+                room,
+                request.getCheckInDate(),
+                request.getCheckOutDate()
+        );
 
-        // 1. Find and Assign Room
-        Room room = roomRepository.findById(request.getRoomId())
-                .orElseThrow(() -> new IllegalArgumentException("Room ID not valid."));
-
-        // FIX: Use room.getIsAvailable() and check if it's NOT available (reserved)
-        if (!room.getIsAvailable()) {
-            throw new IllegalStateException("Room is already reserved.");
-        }
-
-        // 2. Calculate Base Price
-        long nights = ChronoUnit.DAYS.between(request.getCheckInDate(), request.getCheckOutDate());
-        if (nights <= 0) {
-            throw new IllegalArgumentException("Booking must be for at least one night.");
-        }
-        // FIX: Use room.getPrice()
-        double basePrice = room.getPrice() * nights;
-
-        // 3. Fetch and Set Services (Resolves @DBRef for saving)
-        // FIX: getServicesByIds is now assumed to be in HotelServiceService
-        List<HotelService> services = hotelServiceService.getServicesByIds(request.getServiceIds());
-
-        // 4. Create and Save Booking Entity
         Booking booking = new Booking();
         booking.setGuestName(request.getGuestName());
         booking.setGuestEmail(request.getGuestEmail());
@@ -142,12 +129,23 @@ public class BookingService {
         booking.changeStatus("PENDING");
         booking.setPaymentStatus("UNPAID");
 
-        Booking savedBooking = bookingRepository.save(booking);
+        boolean reserved = roomInventoryService.reserveRoom(
+                room.getRoomID(),
+                request.getCheckInDate(),
+                request.getCheckOutDate()
+        );
+        if (!reserved) {
+            throw new IllegalStateException("Room is already reserved.");
+        }
 
-        // Mark room as reserved (Simplified)
-        // FIX: Use updateAvailability(false)
-        room.updateAvailability(false);
-        roomRepository.save(room);
+        Booking savedBooking;
+        try {
+            room.updateAvailability(false);
+            savedBooking = bookingRepository.save(booking);
+        } catch (RuntimeException ex) {
+            roomInventoryService.releaseRoom(room.getRoomID(), request.getCheckInDate(), request.getCheckOutDate());
+            throw ex;
+        }
 
         BookingContext context = createAndAttachContext(savedBooking);
         context.notifyObservers("STATUS_CHANGE");
@@ -221,13 +219,6 @@ public class BookingService {
 
         bookingRepository.save(booking);
 
-        // Free up the room (Simplified)
-        Room room = booking.getRoom();
-        if (room != null) {
-            room.updateAvailability(true); // FIX: Use updateAvailability(true)
-            roomRepository.save(room);
-        }
-
         return new StateTransitionResponse(id, previousStatus, booking.getStatus(), "Booking completed.");
     }
 
@@ -246,13 +237,6 @@ public class BookingService {
         context.cancel();
 
         bookingRepository.save(booking);
-
-        // Free up the room if confirmed
-        if (booking.getRoom() != null && !previousStatus.equals("PENDING")) {
-            Room room = booking.getRoom();
-            room.updateAvailability(true); // FIX: Use updateAvailability(true)
-            roomRepository.save(room);
-        }
 
         return new StateTransitionResponse(id, previousStatus, booking.getStatus(), "Booking canceled.");
     }

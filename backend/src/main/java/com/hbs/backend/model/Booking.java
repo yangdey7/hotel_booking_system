@@ -1,5 +1,8 @@
 package com.hbs.backend.model;
 
+import com.hbs.backend.decorator.BaseRoomBookingCost;
+import com.hbs.backend.decorator.BookingCost;
+import com.hbs.backend.decorator.HotelServiceCostDecorator;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -76,15 +79,18 @@ public class Booking {
     }
 
     public void calculateTotal() {
-        // Ensure basePrice is calculated first (e.g., room cost)
         double base = (basePrice != null) ? basePrice : 0.0;
 
-        // Sum the cost of all associated services
-        double servicesCost = services.stream()
-                .mapToDouble(HotelService::getPrice)
-                .sum();
+        BookingCost bookingCost = new BaseRoomBookingCost(base);
+        if (services != null) {
+            for (HotelService service : services) {
+                if (service != null) {
+                    bookingCost = new HotelServiceCostDecorator(bookingCost, service);
+                }
+            }
+        }
 
-        this.totalPrice = base + servicesCost;
+        this.totalPrice = bookingCost.getTotal();
     }
 
 

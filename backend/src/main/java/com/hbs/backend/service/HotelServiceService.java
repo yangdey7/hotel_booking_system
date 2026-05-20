@@ -23,6 +23,10 @@ public class HotelServiceService {
      * Used by the BookingService for @DBRef association.
      */
     public List<HotelService> getServicesByIds(List<String> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return List.of();
+        }
+
         // Uses the findAllById method from MongoRepository
         return hotelServiceRepository.findAllById(ids);
     }
