@@ -73,6 +73,20 @@ const Navbar = () => {
                   Rooms
                 </Link>
               </li>
+              <li className="nav-item ms-lg-3 mt-2 mt-lg-0">
+                <Link
+                  className="btn px-4"
+                  to="/login"
+                  style={{
+                    backgroundColor: "#457B9D",
+                    borderColor: "#457B9D",
+                    color: "#fff",
+                    fontWeight: "600",
+                  }}
+                >
+                  Staff Login
+                </Link>
+              </li>
               {/* <li className="nav-item ms-3">
                 {user.token ? (
                   <div className="dropdown">

@@ -189,7 +189,7 @@ const StaffSignup = () => {
                   <p className="text-muted mb-0">
                     Already have an account?{" "}
                     <Link
-                      to="/staff/login"
+                      to="/login"
                       className="text-decoration-none fw-bold"
                       style={{ color: "#457B9D" }}
                     >
